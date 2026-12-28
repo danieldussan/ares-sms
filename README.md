@@ -84,3 +84,7 @@ tap the three dot menu and choose **Permitir ajustes restringidos**, then try ag
 *Ajustes > Aplicaciones > Aplicaciones predeterminadas > App de SMS* and pick the old one (the app's
 **Abrir apps predeterminadas** button goes there). Do this **before** uninstalling. The messages
 received meanwhile stay in the phone and show up in the old app.
+
+## License
+
+[MIT](LICENSE). Third party notices: [THIRD_PARTY.md](THIRD_PARTY.md).

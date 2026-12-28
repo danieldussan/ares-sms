@@ -7,3 +7,6 @@ local.properties
 *.apk
 .idea/
 *.iml
+
+# Private working notes, never published.
+docs/
