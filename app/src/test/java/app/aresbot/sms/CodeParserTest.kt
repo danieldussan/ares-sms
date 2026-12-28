@@ -5,7 +5,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 
-// The exact wording WhatsApp sends to these numbers is not known yet: digits and texts are made up.
+// Wording seen on the owner's phone (Colombia); the digits are made up.
 class CodeParserTest {
     private fun finds(body: String) = assertEquals(body, "123456", parseCode(body))
 
@@ -25,6 +25,16 @@ class CodeParserTest {
     fun `finds the code of WhatsApp Business`() {
         finds("Your WhatsApp Business code: 123-456\nDon't share it")
         finds("<#> Código de WhatsApp Business: 123456\nrJbA/XP1K+V")
+    }
+
+    @Test
+    fun `the three formats that reach the owner`() {
+        finds("Codigo de WhatsApp Business: 123-456\nNo compartas este codigo con nadie")
+        finds(
+            "Tu cuenta de WhatsApp Business esta siendo registrada en un dispositivo nuevo\n\n" +
+                "No compartas el codigo\nCodigo de WhatsApp Business: 123-456",
+        )
+        finds("<#> Codigo de WhatsApp Business: 123-456\nNo compartas este codigo con nadie\nrJbA/XP1K+V")
     }
 
     @Test
