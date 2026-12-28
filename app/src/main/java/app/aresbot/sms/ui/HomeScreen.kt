@@ -125,7 +125,7 @@ fun HomeScreen(modifier: Modifier = Modifier) {
             !canSeeSims -> Text(stringResource(R.string.sims_no_permission))
             sims.isEmpty() -> Text(stringResource(R.string.sims_empty))
             else -> sims.forEach { sim ->
-                key(sim.subscriptionId) { SimSection(sim) }
+                key(sim.subscriptionId) { SimSection(sim, sims.filter { it != sim }) }
             }
         }
     }

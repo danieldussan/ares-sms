@@ -7,7 +7,7 @@ import android.telephony.SubscriptionManager
 import app.aresbot.sms.R
 
 /** [slot] is zero based; people see it as SIM 1 or SIM 2. */
-data class Sim(val subscriptionId: Int, val slot: Int, val operator: String)
+data class Sim(val subscriptionId: Int, val slot: Int, val operator: String, val country: String)
 
 fun Context.hasPermission(permission: String) =
     checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED
@@ -17,7 +17,7 @@ fun activeSims(context: Context): List<Sim> {
     val manager = context.getSystemService(SubscriptionManager::class.java) ?: return emptyList()
     return try {
         manager.activeSubscriptionInfoList.orEmpty()
-            .map { Sim(it.subscriptionId, it.simSlotIndex, it.carrierName?.toString().orEmpty()) }
+            .map { Sim(it.subscriptionId, it.simSlotIndex, it.carrierName?.toString().orEmpty(), it.countryIso.orEmpty()) }
             .sortedBy { it.slot }
     } catch (_: SecurityException) {
         emptyList()

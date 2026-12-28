@@ -36,6 +36,13 @@
     <string name="sim_number_save">Guardar</string>
     <string name="sim_number_save_for">Guardar número de la SIM %1$d</string>
     <string name="sim_number_saved">Número guardado</string>
+    <string name="sim_number_detect">Detectar número</string>
+    <string name="sim_number_detect_for">Detectar número de la SIM %1$d</string>
+    <string name="sim_number_detecting">Consultando a Tigo…</string>
+    <string name="sim_number_detected">Revisa el número y toca Guardar.</string>
+    <string name="sim_number_detect_failed">No se pudo detectar. Escríbelo a mano.</string>
+    <string name="sim_number_detect_denied">Falta el permiso de teléfono. Actívalo en los ajustes de la app o escribe el número.</string>
+    <string name="sim_number_detect_repeated">Es el mismo número de la otra SIM. Revísalo marcando *255*4# con cada una.</string>
 
     <string name="messages_empty_title">Aún no hay mensajes</string>
     <string name="messages_empty_body">Los SMS que lleguen a este teléfono aparecerán aquí.</string>
