@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ares SMS</string>
+
+    <string name="tab_home">Inicio</string>
+    <string name="tab_messages">Mensajes</string>
+
+    <string name="default_title">Aplicación de SMS</string>
+    <string name="default_yes">Ares SMS es la app de SMS predeterminada.</string>
+    <string name="default_no">Ares SMS no es la app predeterminada. Los mensajes llegan a otra app.</string>
+    <string name="default_ask">Usar como app predeterminada</string>
+    <string name="default_open_settings">Abrir apps predeterminadas</string>
+
+    <string name="permissions_title">Faltan permisos</string>
+    <string name="permissions_grant">Conceder permisos</string>
+    <string name="permissions_open_settings">Abrir ajustes de la app</string>
+    <string name="permission_receive_sms">Recibir SMS</string>
+    <string name="permission_read_sms">Leer SMS</string>
+    <string name="permission_send_sms">Enviar SMS (requisito de Android)</string>
+    <string name="permission_receive_mms">Recibir MMS</string>
+    <string name="permission_receive_wap">Recibir avisos WAP</string>
+    <string name="permission_phone">Ver las SIM del teléfono</string>
+    <string name="permission_notifications">Mostrar notificaciones</string>
+
+    <string name="miui_title">Teléfono Xiaomi o Redmi</string>
+    <string name="miui_body">MIUI bloquea cosas aparte de los permisos de Android. En los ajustes de la app, activa «Inicio automático», pon el ahorro de batería en «Sin restricciones» y, en «Otros permisos», permite «SMS de servicio».</string>
+
+    <string name="sims_title">SIM activas</string>
+    <string name="sims_empty">No hay SIM activas en este teléfono.</string>
+    <string name="sims_no_permission">Concede el permiso para ver las SIM.</string>
+    <string name="sim_name">SIM %1$d</string>
+    <string name="sim_unknown">SIM desconocida</string>
+    <string name="sim_number_label">Número de la SIM %1$d</string>
+    <string name="sim_number_hint">+57 300 000 0000</string>
+    <string name="sim_number_error">Escribe el número con + y el código del país.</string>
+    <string name="sim_number_save">Guardar</string>
+    <string name="sim_number_save_for">Guardar número de la SIM %1$d</string>
+    <string name="sim_number_saved">Número guardado</string>
+
+    <string name="messages_empty_title">Aún no hay mensajes</string>
+    <string name="messages_empty_body">Los SMS que lleguen a este teléfono aparecerán aquí.</string>
+    <string name="messages_no_permission">Falta el permiso para leer SMS. Concédelo en Inicio.</string>
+    <string name="messages_error">No se pudieron leer los mensajes.</string>
+    <string name="messages_loading">Cargando mensajes</string>
+    <string name="sender_unknown">Remitente desconocido</string>
+
+    <string name="channel_messages">Mensajes</string>
+    <string name="notification_public">Nuevo SMS</string>
+    <string name="notification_not_saved">No se pudo guardar este SMS. Cópialo ahora.</string>
+    <string name="notification_mms">Llegó un MMS y esta app no puede abrirlo.</string>
+
+    <string name="compose_title">Esta app no envía SMS</string>
+    <string name="compose_body">Ares SMS solo recibe mensajes. Para escribir uno, vuelve a poner tu app de SMS anterior como predeterminada.</string>
+    <string name="compose_close">Cerrar</string>
+</resources>
