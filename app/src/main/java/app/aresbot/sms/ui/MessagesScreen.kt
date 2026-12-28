@@ -15,10 +15,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -40,8 +42,10 @@ import app.aresbot.sms.R
 import app.aresbot.sms.forward.MAX_AGE_MS
 import app.aresbot.sms.forward.Results
 import app.aresbot.sms.forward.Status
+import app.aresbot.sms.forward.parseCode
 import app.aresbot.sms.sms.Message
 import app.aresbot.sms.sms.activeSims
+import app.aresbot.sms.sms.copySecret
 import app.aresbot.sms.sms.hasPermission
 import app.aresbot.sms.sms.markAllRead
 import app.aresbot.sms.sms.newestMessages
@@ -138,7 +142,10 @@ private fun Notice(body: String, title: String? = null) {
 @Composable
 private fun MessageList(rows: List<Row>) {
     val time = remember { DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT) }
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(vertical = 8.dp)) {
+    val list = rememberLazyListState()
+    // A list with keys stays on the message being read, so a new one would arrive out of sight above it.
+    LaunchedEffect(rows.first().message.id) { list.animateScrollToItem(0) }
+    LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(vertical = 8.dp)) {
         items(rows, key = { it.message.id }) { (message, sim, status) ->
             Column(
                 Modifier.fillMaxWidth()
@@ -158,9 +165,22 @@ private fun MessageList(rows: List<Row>) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 status?.let { ForwardStatus(it, message.receivedAt) }
+                remember(message.body) { parseCode(message.body) }?.let { CopyCode(it) }
             }
             HorizontalDivider()
         }
+    }
+}
+
+@Composable
+private fun CopyCode(code: String) {
+    val context = LocalContext.current
+    var copied by remember(code) { mutableStateOf(false) }
+    OutlinedButton(onClick = {
+        copySecret(context, code)
+        copied = true
+    }) {
+        Text(stringResource(if (copied) R.string.code_copied else R.string.code_copy))
     }
 }
 

@@ -15,11 +15,25 @@ android {
         minSdk = 30
         targetSdk = 37
         versionCode = 1
-        versionName = "0.1.0"
+        versionName = "1.0.0"
         buildConfigField("String", "API_BASE", "\"https://connect.aresbot.app\"")
     }
 
+    // The release key comes from the environment; without it a release APK is left unsigned.
+    val keystore = providers.environmentVariable("ARES_KEYSTORE").orNull
+    if (keystore != null) {
+        signingConfigs.create("release") {
+            storeFile = file(keystore)
+            storePassword = providers.environmentVariable("ARES_KEYSTORE_PASSWORD").get()
+            keyAlias = "ares-sms"
+            keyPassword = storePassword
+        }
+    }
+
     buildTypes {
+        release {
+            signingConfig = signingConfigs.findByName("release")
+        }
         debug {
             // Only a debug build may talk to another server: -PapiBase=http://localhost:8787
             providers.gradleProperty("apiBase").orNull?.let {

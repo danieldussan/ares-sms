@@ -33,9 +33,22 @@ export ANDROID_HOME=$HOME/Android/Sdk
 A debug build can talk to a local server: add `-PapiBase=http://localhost:8787` and run
 `adb reverse tcp:8787 tcp:8787`. A release build only talks to `https://connect.aresbot.app`.
 
+## Release
+
+Every push to `main` runs the tests and builds a signed APK. A GitHub release `v<versionName>` is
+published when that version has none yet: raise `versionName` and `versionCode` in
+`app/build.gradle.kts` to publish the next one.
+
+Once per repository, with `gh` logged in: `scripts/set-release-secrets.sh`. It creates the signing key
+in `~/.config/ares-sms/` (back it up) and uploads it as Actions secrets.
+
 ## Install
 
-With USB debugging enabled on the phone:
+Download `ares-sms-<version>.apk` from the releases and open it on the phone. A phone with a debug
+build must uninstall it first (other signature): set the previous SMS app as default, uninstall, and
+link again. The SMS stay on the phone.
+
+A debug build, with USB debugging enabled on the phone:
 
 ```
 adb install -r app/build/outputs/apk/debug/app-debug.apk

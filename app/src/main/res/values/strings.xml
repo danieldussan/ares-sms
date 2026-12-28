@@ -49,6 +49,8 @@
     <string name="messages_no_permission">Falta el permiso para leer SMS. Concédelo en Inicio.</string>
     <string name="messages_error">No se pudieron leer los mensajes.</string>
     <string name="messages_loading">Cargando mensajes</string>
+    <string name="code_copy">Copiar código</string>
+    <string name="code_copied">Código copiado</string>
     <string name="sender_unknown">Remitente desconocido</string>
 
     <string name="channel_messages">Mensajes</string>
