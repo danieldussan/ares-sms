@@ -1,90 +1,116 @@
 # Ares SMS
 
-Android app (`app.aresbot.sms`, Android 11 or newer) that takes the place of the phone's SMS app.
-It stores every SMS, shows a notification and lists the messages with their SIM and time. You type
-the number of each SIM by hand (or asks Tigo for it). Linked with Ares Connect, it sends it the
-WhatsApp verification codes.
+Recibe los SMS en tu teléfono Android y envía los códigos de verificación de WhatsApp a
+[Ares Connect](https://github.com/danieldussan/ares-connect-releases), sin copiarlos a mano.
 
-It does not send SMS and cannot open MMS.
+[English](README.en.md) · Español
 
-## Link with Ares
+[**Descargar el APK**](https://github.com/danieldussan/ares-sms/releases/latest) · Android 11 o superior
 
-1. In Ares Connect, ask for a link code (valid 10 minutes, one use).
-2. In the app, type or paste it, keep or change the phone name, and tap **Vincular**.
-3. Save the number of each SIM. The two must be different.
-4. If the app offers to lift the battery restriction, accept: a code older than 5 minutes is dropped.
+## Qué hace
 
-**What leaves the phone:** for each WhatsApp code, the number of the SIM it arrived to, the 6 digits
-and how long ago it arrived. Ares also gets the saved numbers of the SIMs, the phone name and whether
-forwarding is on. No other SMS and no message text is sent. The switch **Enviar códigos de WhatsApp**
-stops the codes; **Desvincular** removes the phone from Ares.
+- Reemplaza la app de SMS del teléfono: guarda cada mensaje, avisa y los lista con su SIM y su hora.
+- Detecta los códigos y permite copiarlos con un toque.
+- Vinculada con Ares Connect, le envía solo los códigos de WhatsApp.
+- Distingue a qué SIM llegó cada mensaje.
 
-An SMS is taken as a WhatsApp code when it says "WhatsApp" and has exactly one code of 6 digits.
+No envía SMS ni abre MMS. La interfaz está en español.
 
-## Build
+## Compatibilidad
 
-Needs JDK 21 and the Android SDK.
+Funciona en teléfonos con Android 11 o superior y SIM; no es exclusiva de ninguna marca. Se ha
+probado en **Redmi Note 8** y **Redmi Note 9S**. Algunos fabricantes limitan las apps en segundo
+plano: revisa [los ajustes del teléfono](#ajustes-del-teléfono).
 
-```
+La detección automática del número de la SIM solo está disponible con **Tigo Colombia**. Con
+cualquier otro operador se escribe a mano.
+
+## Instalación
+
+1. Descarga `ares-sms-<version>.apk` de las
+   [versiones publicadas](https://github.com/danieldussan/ares-sms/releases/latest). El archivo
+   `.sha256` permite comprobar la descarga.
+2. Ábrelo en el teléfono y autoriza la instalación.
+3. Abre Ares SMS, toca **Usar como app predeterminada** y concede los permisos.
+4. Guarda el número de cada SIM, con `+` y el código del país. Cada SIM lleva el suyo.
+
+Si Android rechaza la función o un permiso por ser una app instalada desde un archivo, abre los
+ajustes de la app, toca el menú de tres puntos, elige **Permitir ajustes restringidos** y reintenta.
+
+## Vincular con Ares Connect
+
+Solo hace falta para enviar los códigos; requiere una suscripción activa de
+[Ares](https://aresbot.app).
+
+1. En Ares Connect, pide un código de vinculación (vale 10 minutos, un solo uso).
+2. En la app, escríbelo o pégalo, deja o cambia el nombre del teléfono y toca **Vincular**.
+3. Si la app ofrece quitar la restricción de batería, acepta: un código de más de 5 minutos se
+   descarta.
+
+## Privacidad
+
+Los SMS se quedan en el teléfono. Al vincularla, por cada código de WhatsApp salen de él:
+
+- el número de la SIM a la que llegó,
+- los 6 dígitos,
+- hace cuánto llegó.
+
+Ares también recibe los números guardados de las SIM, el nombre del teléfono y si el envío está
+activo. No se envía ningún otro SMS ni el texto de los mensajes. El interruptor **Enviar códigos de
+WhatsApp** detiene los códigos; **Desvincular** quita el teléfono de Ares.
+
+Un SMS se considera un código de WhatsApp cuando dice "WhatsApp" y tiene exactamente un código de
+6 dígitos.
+
+## Ajustes del teléfono
+
+En cualquier marca, deja las notificaciones activas y la batería de Ares SMS **sin restricciones**.
+[dontkillmyapp.com](https://dontkillmyapp.com) explica cómo hacerlo según el fabricante.
+
+**Xiaomi, Redmi y POCO (MIUI):** en *Ajustes > Aplicaciones > Administrar aplicaciones > Ares SMS*:
+
+- **Inicio automático:** activado, para seguir recibiendo tras reiniciar.
+- **Ahorro de batería:** *Sin restricciones*.
+- **Otros permisos:** permite **SMS de servicio** (sin esto pueden ocultarse los códigos) y, si
+  quieres el aviso con el teléfono bloqueado, **Mostrar en pantalla de bloqueo**.
+
+Los nombres de los menús cambian un poco entre versiones.
+
+## Volver a tu app de SMS anterior
+
+En *Ajustes > Aplicaciones > Aplicaciones predeterminadas > App de SMS* elige la anterior (el botón
+**Abrir apps predeterminadas** lleva ahí). Hazlo **antes** de desinstalar. Los mensajes recibidos
+quedan en el teléfono y aparecen en la otra app.
+
+## Desarrollo
+
+Requiere JDK 21 y el SDK de Android.
+
+```bash
 export ANDROID_HOME=$HOME/Android/Sdk
 ./gradlew testDebugUnitTest lintDebug assembleDebug
-```
-
-A debug build can talk to a local server: add `-PapiBase=http://localhost:8787` and run
-`adb reverse tcp:8787 tcp:8787`. A release build only talks to `https://connect.aresbot.app`.
-
-## Release
-
-Every push to `main` runs the tests and builds a signed APK. A GitHub release `v<versionName>` is
-published when that version has none yet: raise `versionName` and `versionCode` in
-`app/build.gradle.kts` to publish the next one.
-
-Once per repository, with `gh` logged in: `scripts/set-release-secrets.sh`. It creates the signing key
-in `~/.config/ares-sms/` (back it up) and uploads it as Actions secrets.
-
-## Install
-
-Download `ares-sms-<version>.apk` from the releases and open it on the phone. A phone with a debug
-build must uninstall it first (other signature): set the previous SMS app as default, uninstall, and
-link again. The SMS stay on the phone.
-
-A debug build, with USB debugging enabled on the phone:
-
-```
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Open the app, tap **Usar como app predeterminada**, grant the missing permissions and save the
-number of each SIM.
+Para instalar por `adb`, activa **Depuración USB**. En MIUI activa también **Instalar vía USB** (puede
+pedir una cuenta Mi) y, para controlar la pantalla por `adb`, **Depuración USB (ajustes de
+seguridad)**.
 
-### Xiaomi and Redmi (MIUI)
+Una compilación debug puede usar un servidor local: añade `-PapiBase=http://localhost:8787` y
+ejecuta `adb reverse tcp:8787 tcp:8787`. La versión publicada solo habla con
+`https://connect.aresbot.app`.
 
-Before installing, in *Opciones de desarrollador* turn on **Depuración USB** and **Instalar vía USB**
-(MIUI may ask for a Mi account). If tapping through `adb` is needed, also **Depuración USB (ajustes
-de seguridad)**.
+La firma de la versión publicada es distinta de la debug: para pasar de una a otra hay que
+restaurar la app de SMS anterior, desinstalar, instalar y vincular de nuevo.
 
-After installing, in the app's settings (*Ajustes > Aplicaciones > Administrar aplicaciones > Ares
-SMS*):
+### Publicar una versión
 
-- **Inicio automático**: on, so messages are still received after a restart.
-- **Ahorro de batería**: *Sin restricciones*.
-- **Otros permisos**: allow **SMS de servicio** (without it MIUI can hide verification codes), and
-  **Mostrar en pantalla de bloqueo** if you want the notice on the lock screen.
-- **Notificaciones**: on.
+Cada push a `main` ejecuta las pruebas y compila un APK firmado. Se publica la release
+`v<versionName>` si aún no existe: sube `versionName` y `versionCode` en `app/build.gradle.kts`.
 
-Menu names change a little between MIUI versions.
+Una vez por repositorio, con `gh` autenticado: `scripts/set-release-secrets.sh`. Crea la clave de
+firma en `~/.config/ares-sms/` (haz una copia) y la sube como secretos de Actions.
 
-### Recent Android versions
+## Licencia
 
-If Android refuses the role or a permission for an app installed from a file, open the app's settings,
-tap the three dot menu and choose **Permitir ajustes restringidos**, then try again.
-
-## Go back to the previous SMS app
-
-*Ajustes > Aplicaciones > Aplicaciones predeterminadas > App de SMS* and pick the old one (the app's
-**Abrir apps predeterminadas** button goes there). Do this **before** uninstalling. The messages
-received meanwhile stay in the phone and show up in the old app.
-
-## License
-
-[MIT](LICENSE). Third party notices: [THIRD_PARTY.md](THIRD_PARTY.md).
+[MIT](LICENSE). Avisos de terceros: [THIRD_PARTY.md](THIRD_PARTY.md).
