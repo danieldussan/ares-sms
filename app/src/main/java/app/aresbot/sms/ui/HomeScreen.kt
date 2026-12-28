@@ -20,6 +20,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
@@ -33,8 +34,11 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import app.aresbot.sms.R
+import app.aresbot.sms.forward.Link
+import app.aresbot.sms.forward.sendStateIfChanged
 import app.aresbot.sms.sms.activeSims
 import app.aresbot.sms.sms.hasPermission
+import app.aresbot.sms.sms.savedNumber
 
 private val PERMISSIONS = buildList {
     add(Manifest.permission.RECEIVE_SMS to R.string.permission_receive_sms)
@@ -68,6 +72,16 @@ fun HomeScreen(modifier: Modifier = Modifier) {
     val sims = remember(version) { activeSims(context) }
     val canSeeSims = remember(version) { context.hasPermission(Manifest.permission.READ_PHONE_STATE) }
 
+    // The link, the network and the last upload change while the screen is visible.
+    val link = remember { Link(context) }
+    LifecycleResumeEffect(Unit) {
+        val stop = watchHome(context, link) { version++ }
+        onPauseOrDispose { stop() }
+    }
+    val linked = remember(version) { link.token != null }
+    val online = remember(version) { isOnline(context) }
+    LaunchedEffect(version) { sendStateIfChanged(context) }
+
     val askRole = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { version++ }
     val askPermissions =
         rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { version++ }
@@ -82,13 +96,33 @@ fun HomeScreen(modifier: Modifier = Modifier) {
             style = MaterialTheme.typography.headlineMedium,
         )
 
-        Section(stringResource(R.string.default_title)) {
-            Text(stringResource(if (isDefault) R.string.default_yes else R.string.default_no))
-            if (!isDefault) {
+        // Problems go first, each with its fix.
+        if (!isDefault) {
+            Problem(stringResource(R.string.default_title), stringResource(R.string.default_no)) {
                 Button(onClick = { askRole.launch(roles.createRequestRoleIntent(RoleManager.ROLE_SMS)) }) {
                     Text(stringResource(R.string.default_ask))
                 }
             }
+        }
+        if (linked && sims.any { savedNumber(context, it.subscriptionId) == null }) {
+            Problem(stringResource(R.string.problem_number_title), stringResource(R.string.problem_number_body))
+        }
+        if (remember(version) { link.revoked }) {
+            Problem(stringResource(R.string.problem_revoked_title), stringResource(R.string.problem_revoked_body))
+        }
+        if (!online) {
+            Problem(stringResource(R.string.problem_network_title), stringResource(R.string.problem_network_body)) {
+                Button(onClick = { context.startActivity(Intent(Settings.ACTION_WIRELESS_SETTINGS)) }) {
+                    Text(stringResource(R.string.problem_network_fix))
+                }
+            }
+        }
+
+        LinkSection(link, version)
+        if (linked) BatterySection(version)
+
+        Section(stringResource(R.string.default_title)) {
+            if (isDefault) Text(stringResource(R.string.default_yes))
             // Way back to the previous app, and the way in when Android stops showing the dialog.
             TextButton(onClick = { context.startActivity(Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)) }) {
                 Text(stringResource(R.string.default_open_settings))
@@ -125,7 +159,7 @@ fun HomeScreen(modifier: Modifier = Modifier) {
             !canSeeSims -> Text(stringResource(R.string.sims_no_permission))
             sims.isEmpty() -> Text(stringResource(R.string.sims_empty))
             else -> sims.forEach { sim ->
-                key(sim.subscriptionId) { SimSection(sim, sims.filter { it != sim }) }
+                key(sim.subscriptionId) { SimSection(sim, sims.filter { it != sim }) { version++ } }
             }
         }
     }

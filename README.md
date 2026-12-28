@@ -2,9 +2,24 @@
 
 Android app (`app.aresbot.sms`, Android 11 or newer) that takes the place of the phone's SMS app.
 It stores every SMS, shows a notification and lists the messages with their SIM and time. You type
-the number of each SIM by hand.
+the number of each SIM by hand (or asks Tigo for it). Linked with Ares Connect, it sends it the
+WhatsApp verification codes.
 
-It has no network access, does not send SMS and cannot open MMS.
+It does not send SMS and cannot open MMS.
+
+## Link with Ares
+
+1. In Ares Connect, ask for a link code (valid 10 minutes, one use).
+2. In the app, type or paste it, keep or change the phone name, and tap **Vincular**.
+3. Save the number of each SIM. The two must be different.
+4. If the app offers to lift the battery restriction, accept: a code older than 5 minutes is dropped.
+
+**What leaves the phone:** for each WhatsApp code, the number of the SIM it arrived to, the 6 digits
+and how long ago it arrived. Ares also gets the saved numbers of the SIMs, the phone name and whether
+forwarding is on. No other SMS and no message text is sent. The switch **Enviar códigos de WhatsApp**
+stops the codes; **Desvincular** removes the phone from Ares.
+
+An SMS is taken as a WhatsApp code when it says "WhatsApp" and has exactly one code of 6 digits.
 
 ## Build
 
@@ -14,6 +29,9 @@ Needs JDK 21 and the Android SDK.
 export ANDROID_HOME=$HOME/Android/Sdk
 ./gradlew testDebugUnitTest lintDebug assembleDebug
 ```
+
+A debug build can talk to a local server: add `-PapiBase=http://localhost:8787` and run
+`adb reverse tcp:8787 tcp:8787`. A release build only talks to `https://connect.aresbot.app`.
 
 ## Install
 

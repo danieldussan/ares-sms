@@ -1,6 +1,7 @@
 package app.aresbot.sms.ui
 
 import android.Manifest
+import android.content.SharedPreferences
 import android.database.ContentObserver
 import android.os.Handler
 import android.os.Looper
@@ -36,6 +37,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import app.aresbot.sms.R
+import app.aresbot.sms.forward.MAX_AGE_MS
+import app.aresbot.sms.forward.Results
+import app.aresbot.sms.forward.Status
 import app.aresbot.sms.sms.Message
 import app.aresbot.sms.sms.activeSims
 import app.aresbot.sms.sms.hasPermission
@@ -47,11 +51,13 @@ import java.util.Date
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
+private data class Row(val message: Message, val sim: String, val status: Status?)
+
 private sealed interface Inbox {
     data object Loading : Inbox
     data object NoPermission : Inbox
     data object Failed : Inbox
-    data class Loaded(val rows: List<Pair<Message, String>>) : Inbox
+    data class Loaded(val rows: List<Row>) : Inbox
 }
 
 @Composable
@@ -66,11 +72,18 @@ fun MessagesScreen(modifier: Modifier = Modifier) {
                 changes++
             }
         }
+        val results = Results(context).preferences
+        // Kept in a variable: preferences hold their listeners weakly.
+        val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, _ -> changes++ }
+        results.registerOnSharedPreferenceChangeListener(listener)
         if (context.hasPermission(Manifest.permission.READ_SMS)) {
             context.contentResolver.registerContentObserver(Telephony.Sms.CONTENT_URI, true, observer)
         }
         changes++
-        onPauseOrDispose { context.contentResolver.unregisterContentObserver(observer) }
+        onPauseOrDispose {
+            results.unregisterOnSharedPreferenceChangeListener(listener)
+            context.contentResolver.unregisterContentObserver(observer)
+        }
     }
 
     LaunchedEffect(changes) {
@@ -82,7 +95,8 @@ fun MessagesScreen(modifier: Modifier = Modifier) {
                 // Ignored by Android unless this is the default SMS app.
                 if (messages.any { !it.read }) markAllRead(context)
                 val sims = activeSims(context)
-                Inbox.Loaded(messages.map { it to simLabel(context, sims, it.subscriptionId) })
+                val results = Results(context)
+                Inbox.Loaded(messages.map { Row(it, simLabel(context, sims, it.subscriptionId), results[it.id]) })
             } catch (_: Exception) {
                 Inbox.Failed
             }
@@ -122,10 +136,10 @@ private fun Notice(body: String, title: String? = null) {
 }
 
 @Composable
-private fun MessageList(rows: List<Pair<Message, String>>) {
+private fun MessageList(rows: List<Row>) {
     val time = remember { DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT) }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(vertical = 8.dp)) {
-        items(rows, key = { it.first.id }) { (message, sim) ->
+        items(rows, key = { it.message.id }) { (message, sim, status) ->
             Column(
                 Modifier.fillMaxWidth()
                     .animateItem()
@@ -143,8 +157,35 @@ private fun MessageList(rows: List<Pair<Message, String>>) {
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                status?.let { ForwardStatus(it, message.receivedAt) }
             }
             HorizontalDivider()
         }
     }
+}
+
+@Composable
+private fun ForwardStatus(status: Status, receivedAt: Long) {
+    // Without network the upload cannot even run to say that it is too late.
+    val late = status == Status.PENDING && System.currentTimeMillis() - receivedAt >= MAX_AGE_MS
+    val shown = if (late) Status.EXPIRED else status
+    Text(
+        stringResource(
+            when (shown) {
+                Status.PENDING -> R.string.status_pending
+                Status.SENT -> R.string.status_sent
+                Status.FAILED -> R.string.status_failed
+                Status.OFF -> R.string.status_off
+                Status.NO_NUMBER -> R.string.status_no_number
+                Status.UNKNOWN_SIM -> R.string.status_unknown_sim
+                Status.EXPIRED -> R.string.status_expired
+            },
+        ),
+        style = MaterialTheme.typography.labelLarge,
+        color = when (shown) {
+            Status.SENT -> MaterialTheme.colorScheme.primary
+            Status.PENDING, Status.OFF -> MaterialTheme.colorScheme.onSurfaceVariant
+            else -> MaterialTheme.colorScheme.error
+        },
+    )
 }

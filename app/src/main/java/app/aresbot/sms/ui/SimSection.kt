@@ -32,6 +32,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import app.aresbot.sms.R
+import app.aresbot.sms.forward.sendState
 import app.aresbot.sms.sms.Sim
 import app.aresbot.sms.sms.canDetectNumber
 import app.aresbot.sms.sms.detectNumber
@@ -41,10 +42,10 @@ import app.aresbot.sms.sms.saveNumber
 import app.aresbot.sms.sms.savedNumber
 import kotlinx.coroutines.delay
 
-private enum class Result { NONE, SAVED, INVALID, DETECTING, DETECTED, FAILED, DENIED, REPEATED }
+private enum class Result { NONE, SAVED, INVALID, DETECTING, DETECTED, FAILED, DENIED, REPEATED, TAKEN }
 
 @Composable
-fun SimSection(sim: Sim, others: List<Sim>) {
+fun SimSection(sim: Sim, others: List<Sim>, onSaved: () -> Unit) {
     val context = LocalContext.current
     val focus = LocalFocusManager.current
     val number = sim.slot + 1
@@ -57,7 +58,14 @@ fun SimSection(sim: Sim, others: List<Sim>) {
             result = Result.INVALID
             return
         }
+        // Ares tells the SIMs apart by number.
+        if (normalized != null && others.any { savedNumber(context, it.subscriptionId) == normalized }) {
+            result = Result.TAKEN
+            return
+        }
         saveNumber(context, sim.subscriptionId, normalized)
+        sendState(context)
+        onSaved()
         input = normalized.orEmpty()
         result = Result.SAVED
         focus.clearFocus()
@@ -103,12 +111,12 @@ fun SimSection(sim: Sim, others: List<Sim>) {
             modifier = Modifier.fillMaxWidth(),
             label = { Text(stringResource(R.string.sim_number_label, number)) },
             placeholder = { Text(stringResource(R.string.sim_number_hint)) },
-            isError = result == Result.INVALID,
-            supportingText = if (result == Result.INVALID) {
-                { Text(stringResource(R.string.sim_number_error)) }
-            } else {
-                null
-            },
+            isError = result == Result.INVALID || result == Result.TAKEN,
+            supportingText = when (result) {
+                Result.INVALID -> R.string.sim_number_error
+                Result.TAKEN -> R.string.sim_number_taken
+                else -> null
+            }?.let { error -> { Text(stringResource(error)) } },
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone, imeAction = ImeAction.Done),
             keyboardActions = KeyboardActions(onDone = { save() }),

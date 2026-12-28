@@ -6,6 +6,7 @@ import android.content.Intent
 import android.provider.Telephony
 import android.util.Log
 import app.aresbot.sms.R
+import app.aresbot.sms.forward.forwardIfCode
 import kotlin.concurrent.thread
 
 class SmsDeliverReceiver : BroadcastReceiver() {
@@ -36,14 +37,20 @@ class SmsDeliverReceiver : BroadcastReceiver() {
             )
         }.getOrDefault(UNKNOWN_SUBSCRIPTION)
 
-        val stored = try {
+        val id = try {
             storeSms(context, sms, parts.first().timestampMillis, subscriptionId)
         } catch (e: Exception) {
             Log.e("AresSms", "Could not store an SMS: ${e.javaClass.simpleName}")
-            false
+            null
         }
 
-        val text = if (stored) sms.body else "${context.getString(R.string.notification_not_saved)}\n${sms.body}"
+        // Only a stored SMS can be forwarded: the upload reads it back by its id.
+        if (id != null) {
+            runCatching { forwardIfCode(context, id, sms.body, subscriptionId) }
+                .onFailure { Log.e("AresSms", "Could not forward an SMS: ${it.javaClass.simpleName}") }
+        }
+
+        val text = if (id != null) sms.body else "${context.getString(R.string.notification_not_saved)}\n${sms.body}"
         notifyMessage(
             context,
             title = sms.sender ?: context.getString(R.string.sender_unknown),

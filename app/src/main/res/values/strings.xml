@@ -56,6 +56,54 @@
     <string name="notification_not_saved">No se pudo guardar este SMS. Cópialo ahora.</string>
     <string name="notification_mms">Llegó un MMS y esta app no puede abrirlo.</string>
 
+    <string name="sim_number_taken">La otra SIM ya tiene ese número. Cada SIM lleva el suyo.</string>
+
+    <string name="problem_number_title">Falta el número de una SIM</string>
+    <string name="problem_number_body">Sus códigos no se envían a Ares. Escríbelo abajo, en «SIM activas».</string>
+    <string name="problem_revoked_title">Teléfono desvinculado desde Ares</string>
+    <string name="problem_revoked_body">Los códigos ya no se envían. Pide un código nuevo en Ares Connect y vincula abajo.</string>
+    <string name="problem_network_title">Sin conexión</string>
+    <string name="problem_network_body">Un código que no se envíe en 5 minutos vence.</string>
+    <string name="problem_network_fix">Abrir ajustes de red</string>
+
+    <string name="link_title">Vincular con Ares</string>
+    <string name="link_intro">Pide el código en Ares Connect. Vinculado, solo salen de este teléfono los códigos de WhatsApp: número, 6 dígitos y hace cuánto llegó.</string>
+    <string name="link_code_label">Código de vinculación</string>
+    <string name="link_code_hint">ABCD-EFGH</string>
+    <string name="link_name_label">Nombre del teléfono</string>
+    <string name="link_button">Vincular</string>
+    <string name="link_busy">Vinculando…</string>
+    <string name="link_short_code">El código tiene 8 caracteres.</string>
+    <string name="link_bad_code">El código no sirve: está mal, ya se usó o venció. Pide otro.</string>
+    <string name="link_retry">No se pudo conectar. Revisa la red e inténtalo de nuevo.</string>
+    <string name="link_failed">El servidor rechazó la solicitud.</string>
+    <string name="linked_title">Vinculado con Ares</string>
+    <string name="linked_name">Como «%1$s»</string>
+    <string name="forwarding_label">Enviar códigos de WhatsApp</string>
+    <string name="last_upload">Último envío: %1$s</string>
+    <string name="last_upload_never">Aún no se ha enviado ningún código.</string>
+    <string name="unlink">Desvincular</string>
+    <string name="unlink_title">¿Desvincular este teléfono?</string>
+    <string name="unlink_body">Ares dejará de recibir códigos. Para volver a vincularlo necesitas un código nuevo.</string>
+    <string name="unlink_cancel">Cancelar</string>
+    <string name="unlink_busy">Desvinculando…</string>
+    <string name="unlink_failed">No se pudo desvincular. Revisa la red e inténtalo de nuevo.</string>
+
+    <string name="battery_title">El sistema limita esta app</string>
+    <string name="battery_body">Con el ahorro de batería, un código puede salir tarde y vencer. Permite que Ares SMS funcione sin restricción.</string>
+    <string name="battery_allow">Quitar la restricción</string>
+
+    <string name="status_pending">Enviando a Ares…</string>
+    <string name="status_sent">Enviado a Ares</string>
+    <string name="status_failed">No se pudo enviar a Ares</string>
+    <string name="status_off">No enviado: el envío está apagado</string>
+    <string name="status_no_number">No enviado: la SIM no tiene número</string>
+    <string name="status_unknown_sim">No enviado: no se sabe a qué SIM llegó</string>
+    <string name="status_expired">No enviado: pasaron 5 minutos</string>
+
+    <string name="channel_forwarding">Envío a Ares</string>
+    <string name="notification_sending">Enviando a Ares…</string>
+
     <string name="compose_title">Esta app no envía SMS</string>
     <string name="compose_body">Ares SMS solo recibe mensajes. Para escribir uno, vuelve a poner tu app de SMS anterior como predeterminada.</string>
     <string name="compose_close">Cerrar</string>
