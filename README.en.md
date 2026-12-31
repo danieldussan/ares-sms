@@ -1,6 +1,6 @@
 # Ares SMS
 
-Receive SMS on your Android phone and send WhatsApp verification codes to
+Receive SMS on your Android phone and send verification codes to
 [Ares Connect](https://github.com/danieldussan/ares-connect-releases), without copying them by hand.
 
 English · [Español](README.md)
@@ -12,7 +12,7 @@ English · [Español](README.md)
 - Takes the place of the phone's SMS app: stores every message, notifies you and lists them with
   their SIM and time.
 - Detects codes and copies them with one tap.
-- Linked with Ares Connect, sends it the WhatsApp codes only.
+- Linked with Ares Connect, sends it the supported verification codes only.
 - Tells which SIM each message arrived to.
 
 It does not send SMS or open MMS. The interface is in Spanish.
@@ -50,17 +50,17 @@ Only needed to send the codes; it requires an active [Ares](https://aresbot.app)
 
 ## Privacy
 
-SMS stay on the phone. Once linked, for each WhatsApp code this leaves it:
+SMS stay on the phone. Once linked, for each supported verification code this leaves it:
 
 - the number of the SIM it arrived to,
 - the 6 digits,
 - how long ago it arrived.
 
 Ares also gets the saved SIM numbers, the phone name and whether forwarding is on. No other SMS and
-no message text is sent. The **Enviar códigos de WhatsApp** (send WhatsApp codes) switch stops the
+no message text is sent. The app's sending switch stops the
 codes; **Desvincular** (unlink) removes the phone from Ares.
 
-An SMS is taken as a WhatsApp code when it says "WhatsApp" and has exactly one 6 digit code.
+An SMS is supported when it names the service being verified and has exactly one 6 digit code.
 
 ## Phone settings
 

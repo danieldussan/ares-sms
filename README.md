@@ -1,6 +1,6 @@
 # Ares SMS
 
-Recibe los SMS en tu teléfono Android y envía los códigos de verificación de WhatsApp a
+Recibe los SMS en tu teléfono Android y envía los códigos de verificación a
 [Ares Connect](https://github.com/danieldussan/ares-connect-releases), sin copiarlos a mano.
 
 [English](README.en.md) · Español
@@ -11,7 +11,7 @@ Recibe los SMS en tu teléfono Android y envía los códigos de verificación de
 
 - Reemplaza la app de SMS del teléfono: guarda cada mensaje, avisa y los lista con su SIM y su hora.
 - Detecta los códigos y permite copiarlos con un toque.
-- Vinculada con Ares Connect, le envía solo los códigos de WhatsApp.
+- Vinculada con Ares Connect, le envía solo los códigos de verificación compatibles.
 - Distingue a qué SIM llegó cada mensaje.
 
 No envía SMS ni abre MMS. La interfaz está en español.
@@ -49,18 +49,18 @@ Solo hace falta para enviar los códigos; requiere una suscripción activa de
 
 ## Privacidad
 
-Los SMS se quedan en el teléfono. Al vincularla, por cada código de WhatsApp salen de él:
+Los SMS se quedan en el teléfono. Al vincularla, por cada código de verificación compatible salen de él:
 
 - el número de la SIM a la que llegó,
 - los 6 dígitos,
 - hace cuánto llegó.
 
 Ares también recibe los números guardados de las SIM, el nombre del teléfono y si el envío está
-activo. No se envía ningún otro SMS ni el texto de los mensajes. El interruptor **Enviar códigos de
-WhatsApp** detiene los códigos; **Desvincular** quita el teléfono de Ares.
+activo. No se envía ningún otro SMS ni el texto de los mensajes. El interruptor de envío de la app
+detiene los códigos; **Desvincular** quita el teléfono de Ares.
 
-Un SMS se considera un código de WhatsApp cuando dice "WhatsApp" y tiene exactamente un código de
-6 dígitos.
+Un SMS es compatible cuando nombra al servicio que se está verificando y tiene exactamente un código
+de 6 dígitos.
 
 ## Ajustes del teléfono
 
