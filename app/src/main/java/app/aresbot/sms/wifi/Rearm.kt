@@ -16,6 +16,8 @@ import app.aresbot.sms.sms.hasPermission
 private const val JOB_ID = 1_000_000 // Far from the ids WorkManager counts up from 0.
 private const val ATTEMPT = "attempt"
 private const val CHECK_AFTER_MS = 5_000L
+private const val ANNOUNCE_AFTER_MS = 10_000L
+private const val OFF_MS = 2_000L
 private const val RETRY_AFTER_MS = 30_000L
 
 // Hidden constant of Settings.Global.
@@ -38,15 +40,32 @@ class Rearm : JobService() {
 
     override fun onStartJob(params: JobParameters): Boolean {
         if (!canRearm(this)) return false
-        Settings.Global.putInt(contentResolver, WIRELESS_DEBUGGING, 1)
-        handler.postDelayed({
-            val stillOn = Settings.Global.getInt(contentResolver, WIRELESS_DEBUGGING, 0) == 1
-            val next = nextAttempt(canRearm(this), stillOn, params.extras.getInt(ATTEMPT))
-            jobFinished(params, false)
-            // Same id, so this replaces the finished job.
-            next?.let { scheduleRearm(this, it) }
-        }, CHECK_AFTER_MS)
+        set(1)
+        // Turned on as the network comes up, Android can leave it on without announcing it over
+        // mDNS, and no computer finds the phone. Off and on again once settled announces it.
+        after(ANNOUNCE_AFTER_MS) {
+            if (isOn()) set(0)
+            after(OFF_MS) {
+                set(1)
+                after(CHECK_AFTER_MS) {
+                    val next = nextAttempt(canRearm(this), isOn(), params.extras.getInt(ATTEMPT))
+                    jobFinished(params, false)
+                    // Same id, so this replaces the finished job.
+                    next?.let { scheduleRearm(this, it) }
+                }
+            }
+        }
         return true
+    }
+
+    private fun set(value: Int) {
+        Settings.Global.putInt(contentResolver, WIRELESS_DEBUGGING, value)
+    }
+
+    private fun isOn() = Settings.Global.getInt(contentResolver, WIRELESS_DEBUGGING, 0) == 1
+
+    private fun after(ms: Long, block: () -> Unit) {
+        handler.postDelayed(block, ms)
     }
 
     override fun onStopJob(params: JobParameters): Boolean {

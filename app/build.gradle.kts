@@ -14,8 +14,8 @@ android {
         applicationId = "app.aresbot.sms"
         minSdk = 30
         targetSdk = 37
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 3
+        versionName = "1.1.1"
         buildConfigField("String", "API_BASE", "\"https://connect.aresbot.app\"")
     }
 
