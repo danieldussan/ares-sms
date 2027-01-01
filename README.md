@@ -1,4 +1,6 @@
-# Ares SMS
+# Ares Complementos
+
+Antes **Ares SMS**. Se actualiza sobre la app ya instalada y conserva la vinculación.
 
 Recibe los SMS en tu teléfono Android y envía los códigos de verificación a
 [Ares Connect](https://github.com/danieldussan/ares-connect-releases), sin copiarlos a mano.
@@ -13,6 +15,7 @@ Recibe los SMS en tu teléfono Android y envía los códigos de verificación a
 - Detecta los códigos y permite copiarlos con un toque.
 - Vinculada con Ares Connect, le envía solo los códigos de verificación compatibles.
 - Distingue a qué SIM llegó cada mensaje.
+- Si Ares Connect lo configura, vuelve a activar la depuración inalámbrica después de reiniciar.
 
 No envía SMS ni abre MMS. La interfaz está en español.
 
@@ -31,7 +34,7 @@ cualquier otro operador se escribe a mano.
    [versiones publicadas](https://github.com/danieldussan/ares-sms/releases/latest). El archivo
    `.sha256` permite comprobar la descarga.
 2. Ábrelo en el teléfono y autoriza la instalación.
-3. Abre Ares SMS, toca **Usar como app predeterminada** y concede los permisos.
+3. Abre Ares Complementos, toca **Usar como app predeterminada** y concede los permisos.
 4. Guarda el número de cada SIM, con `+` y el código del país. Cada SIM lleva el suyo.
 
 Si Android rechaza la función o un permiso por ser una app instalada desde un archivo, abre los
@@ -46,6 +49,14 @@ Solo hace falta para enviar los códigos; requiere una suscripción activa de
 2. En la app, escríbelo o pégalo, deja o cambia el nombre del teléfono y toca **Vincular**.
 3. Si la app ofrece quitar la restricción de batería, acepta: un código de más de 5 minutos se
    descarta.
+
+## Wi-Fi para Ares Connect
+
+Android apaga la depuración inalámbrica al reiniciar. La app puede volver a activarla cuando el
+teléfono tenga una red Wi-Fi sin límite de datos, sin dejar nada ejecutándose. Requiere el permiso
+`WRITE_SECURE_SETTINGS`, que solo se concede desde un computador por `adb`: lo hace Ares Connect, no
+hay interruptor en la app. Sin el permiso, no hace nada. Si Android la vuelve a apagar, reintenta
+hasta cinco veces.
 
 ## Privacidad
 
@@ -64,12 +75,12 @@ de 6 dígitos.
 
 ## Ajustes del teléfono
 
-En cualquier marca, deja las notificaciones activas y la batería de Ares SMS **sin restricciones**.
+En cualquier marca, deja las notificaciones activas y la batería de Ares Complementos **sin restricciones**.
 [dontkillmyapp.com](https://dontkillmyapp.com) explica cómo hacerlo según el fabricante.
 
-**Xiaomi, Redmi y POCO (MIUI):** en *Ajustes > Aplicaciones > Administrar aplicaciones > Ares SMS*:
+**Xiaomi, Redmi y POCO (MIUI):** en *Ajustes > Aplicaciones > Administrar aplicaciones > Ares Complementos*:
 
-- **Inicio automático:** activado, para seguir recibiendo tras reiniciar.
+- **Inicio automático:** activado, para seguir recibiendo y reactivar el Wi-Fi tras reiniciar.
 - **Ahorro de batería:** *Sin restricciones*.
 - **Otros permisos:** permite **SMS de servicio** (sin esto pueden ocultarse los códigos) y, si
   quieres el aviso con el teléfono bloqueado, **Mostrar en pantalla de bloqueo**.

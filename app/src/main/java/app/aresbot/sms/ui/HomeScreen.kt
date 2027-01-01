@@ -120,6 +120,7 @@ fun HomeScreen(modifier: Modifier = Modifier) {
 
         LinkSection(link, version)
         if (linked) BatterySection(version)
+        WifiSection(version)
 
         Section(stringResource(R.string.default_title)) {
             if (isDefault) Text(stringResource(R.string.default_yes))

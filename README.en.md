@@ -1,4 +1,6 @@
-# Ares SMS
+# Ares Complementos
+
+Formerly **Ares SMS**. It updates the installed app in place and keeps its link.
 
 Receive SMS on your Android phone and send verification codes to
 [Ares Connect](https://github.com/danieldussan/ares-connect-releases), without copying them by hand.
@@ -14,6 +16,7 @@ English · [Español](README.md)
 - Detects codes and copies them with one tap.
 - Linked with Ares Connect, sends it the supported verification codes only.
 - Tells which SIM each message arrived to.
+- If Ares Connect sets it up, turns wireless debugging back on after a restart.
 
 It does not send SMS or open MMS. The interface is in Spanish.
 
@@ -32,7 +35,7 @@ you type it by hand.
    [releases](https://github.com/danieldussan/ares-sms/releases/latest). The `.sha256` file lets you
    check the download.
 2. Open it on the phone and allow the installation.
-3. Open Ares SMS, tap **Usar como app predeterminada** (use as default app) and grant the
+3. Open Ares Complementos, tap **Usar como app predeterminada** (use as default app) and grant the
    permissions.
 4. Save the number of each SIM, with `+` and the country code. Each SIM has its own.
 
@@ -47,6 +50,13 @@ Only needed to send the codes; it requires an active [Ares](https://aresbot.app)
 2. In the app, type or paste it, keep or change the phone name and tap **Vincular** (link).
 3. If the app offers to lift the battery restriction, accept: a code older than 5 minutes is
    dropped.
+
+## Wi-Fi for Ares Connect
+
+Android turns wireless debugging off on restart. The app can turn it back on once the phone is on an
+unmetered Wi-Fi network, with nothing left running. It needs the `WRITE_SECURE_SETTINGS` permission,
+which only a computer can grant over `adb`: Ares Connect does that, there is no switch in the app.
+Without the permission it does nothing. If Android turns it off again, it retries up to five times.
 
 ## Privacy
 
@@ -64,12 +74,12 @@ An SMS is supported when it names the service being verified and has exactly one
 
 ## Phone settings
 
-On any brand, keep notifications on and set Ares SMS battery use to **unrestricted**.
+On any brand, keep notifications on and set Ares Complementos battery use to **unrestricted**.
 [dontkillmyapp.com](https://dontkillmyapp.com) explains how for each maker.
 
-**Xiaomi, Redmi and POCO (MIUI):** in *Settings > Apps > Manage apps > Ares SMS*:
+**Xiaomi, Redmi and POCO (MIUI):** in *Settings > Apps > Manage apps > Ares Complementos*:
 
-- **Autostart:** on, so messages are still received after a restart.
+- **Autostart:** on, so messages are still received and Wi-Fi comes back after a restart.
 - **Battery saver:** *No restrictions*.
 - **Other permissions:** allow **Service SMS** (without it codes can be hidden) and, if you want the
   notice on the lock screen, **Show on lock screen**.
