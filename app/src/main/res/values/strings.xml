@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Ares SMS</string>
+    <string name="app_name">Ares Complementos</string>
 
     <string name="tab_home">Inicio</string>
     <string name="tab_messages">Mensajes</string>
 
     <string name="default_title">Aplicación de SMS</string>
-    <string name="default_yes">Ares SMS es la app de SMS predeterminada.</string>
-    <string name="default_no">Ares SMS no es la app predeterminada. Los mensajes llegan a otra app.</string>
+    <string name="default_yes">Ares Complementos es la app de SMS predeterminada.</string>
+    <string name="default_no">Ares Complementos no es la app predeterminada. Los mensajes llegan a otra app.</string>
     <string name="default_ask">Usar como app predeterminada</string>
     <string name="default_open_settings">Abrir apps predeterminadas</string>
 
@@ -92,8 +92,13 @@
     <string name="unlink_failed">No se pudo desvincular. Revisa la red e inténtalo de nuevo.</string>
 
     <string name="battery_title">El sistema limita esta app</string>
-    <string name="battery_body">Con el ahorro de batería, un código puede salir tarde y vencer. Permite que Ares SMS funcione sin restricción.</string>
+    <string name="battery_body">Con el ahorro de batería, un código puede salir tarde y vencer. Permite que Ares Complementos funcione sin restricción.</string>
     <string name="battery_allow">Quitar la restricción</string>
+
+    <string name="wifi_title">Wi-Fi para Ares Connect</string>
+    <string name="wifi_ready">El computador ya lo configuró. Después de reiniciar, el teléfono vuelve a activar la depuración inalámbrica cuando tenga Wi-Fi.</string>
+    <string name="wifi_not_ready">El computador todavía no lo ha configurado.</string>
+    <string name="wifi_how">Se activa desde Ares Connect, en el computador.</string>
 
     <string name="status_pending">Enviando a Ares…</string>
     <string name="status_sent">Enviado a Ares</string>
@@ -107,6 +112,6 @@
     <string name="notification_sending">Enviando a Ares…</string>
 
     <string name="compose_title">Esta app no envía SMS</string>
-    <string name="compose_body">Ares SMS solo recibe mensajes. Para escribir uno, vuelve a poner tu app de SMS anterior como predeterminada.</string>
+    <string name="compose_body">Ares Complementos solo recibe mensajes. Para escribir uno, vuelve a poner tu app de SMS anterior como predeterminada.</string>
     <string name="compose_close">Cerrar</string>
 </resources>

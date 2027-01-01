@@ -51,4 +51,4 @@ jobs:
           cp app/build/outputs/apk/release/app-release.apk "ares-sms-$version.apk"
           sha256sum "ares-sms-$version.apk" > "ares-sms-$version.apk.sha256"
           gh release create "v$version" "ares-sms-$version.apk" "ares-sms-$version.apk.sha256" \
-            --target "$GITHUB_SHA" --title "Ares SMS $version" --generate-notes
+            --target "$GITHUB_SHA" --title "Ares Complementos $version" --generate-notes
