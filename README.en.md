@@ -16,7 +16,7 @@ English · [Español](README.md)
 - Detects codes and copies them with one tap.
 - Linked with Ares Connect, sends it the supported verification codes only.
 - Tells which SIM each message arrived to.
-- If Ares Connect sets it up, turns wireless debugging back on after a restart.
+- If Ares Connect sets it up, turns wireless debugging back on after a restart or a Wi-Fi change.
 
 It does not send SMS or open MMS. The interface is in Spanish.
 
@@ -53,10 +53,13 @@ Only needed to send the codes; it requires an active [Ares](https://aresbot.app)
 
 ## Wi-Fi for Ares Connect
 
-Android turns wireless debugging off on restart. The app can turn it back on once the phone is on an
-unmetered Wi-Fi network, with nothing left running. It needs the `WRITE_SECURE_SETTINGS` permission,
+Android turns wireless debugging off on restart and when Wi-Fi is lost or changes. The app can turn
+it back on once the phone is on an unmetered Wi-Fi network, with nothing left running. It needs the `WRITE_SECURE_SETTINGS` permission,
 which only a computer can grant over `adb`: Ares Connect does that, there is no switch in the app.
-Without the permission it does nothing. If Android turns it off again, it retries up to five times.
+Without the permission it does nothing. If Android turns it off again, it retries up to five times after a restart; after a Wi-Fi change it tries once per connection.
+
+If you turn wireless debugging off by hand in Android's settings, the app turns it back on once. To
+stop that, use the switch in Ares Connect.
 
 ## Privacy
 
@@ -79,7 +82,7 @@ On any brand, keep notifications on and set Ares Complementos battery use to **u
 
 **Xiaomi, Redmi and POCO (MIUI):** in *Settings > Apps > Manage apps > Ares Complementos*:
 
-- **Autostart:** on, so messages are still received and Wi-Fi comes back after a restart.
+- **Autostart:** on, so messages are still received and wireless debugging comes back.
 - **Battery saver:** *No restrictions*.
 - **Other permissions:** allow **Service SMS** (without it codes can be hidden) and, if you want the
   notice on the lock screen, **Show on lock screen**.

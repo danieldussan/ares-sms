@@ -15,7 +15,7 @@ Recibe los SMS en tu teléfono Android y envía los códigos de verificación a
 - Detecta los códigos y permite copiarlos con un toque.
 - Vinculada con Ares Connect, le envía solo los códigos de verificación compatibles.
 - Distingue a qué SIM llegó cada mensaje.
-- Si Ares Connect lo configura, vuelve a activar la depuración inalámbrica después de reiniciar.
+- Si Ares Connect lo configura, vuelve a activar la depuración inalámbrica después de reiniciar o cambiar de Wi-Fi.
 
 No envía SMS ni abre MMS. La interfaz está en español.
 
@@ -52,11 +52,15 @@ Solo hace falta para enviar los códigos; requiere una suscripción activa de
 
 ## Wi-Fi para Ares Connect
 
-Android apaga la depuración inalámbrica al reiniciar. La app puede volver a activarla cuando el
-teléfono tenga una red Wi-Fi sin límite de datos, sin dejar nada ejecutándose. Requiere el permiso
+Android apaga la depuración inalámbrica al reiniciar y cuando se pierde o cambia el Wi-Fi. La app
+puede volver a activarla cuando el teléfono tenga una red Wi-Fi sin límite de datos, sin dejar nada
+ejecutándose. Requiere el permiso
 `WRITE_SECURE_SETTINGS`, que solo se concede desde un computador por `adb`: lo hace Ares Connect, no
 hay interruptor en la app. Sin el permiso, no hace nada. Si Android la vuelve a apagar, reintenta
-hasta cinco veces.
+hasta cinco veces después de reiniciar; tras un cambio de Wi-Fi lo intenta una vez por conexión.
+
+Si apagas la depuración inalámbrica a mano en los ajustes de Android, la app la vuelve a activar una
+vez. Para detenerlo, usa el interruptor en Ares Connect.
 
 ## Privacidad
 
@@ -80,7 +84,7 @@ En cualquier marca, deja las notificaciones activas y la batería de Ares Comple
 
 **Xiaomi, Redmi y POCO (MIUI):** en *Ajustes > Aplicaciones > Administrar aplicaciones > Ares Complementos*:
 
-- **Inicio automático:** activado, para seguir recibiendo y reactivar el Wi-Fi tras reiniciar.
+- **Inicio automático:** activado, para seguir recibiendo y reactivar la depuración inalámbrica.
 - **Ahorro de batería:** *Sin restricciones*.
 - **Otros permisos:** permite **SMS de servicio** (sin esto pueden ocultarse los códigos) y, si
   quieres el aviso con el teléfono bloqueado, **Mostrar en pantalla de bloqueo**.

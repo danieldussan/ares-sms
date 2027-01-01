@@ -21,7 +21,7 @@ private const val OFF_MS = 2_000L
 private const val RETRY_AFTER_MS = 30_000L
 
 // Hidden constant of Settings.Global.
-private const val WIRELESS_DEBUGGING = "adb_wifi_enabled"
+internal const val WIRELESS_DEBUGGING = "adb_wifi_enabled"
 
 /** Only a computer can grant this, over adb, so the permission is the on switch. */
 fun canRearm(context: Context): Boolean = context.hasPermission(Manifest.permission.WRITE_SECURE_SETTINGS)
@@ -34,7 +34,13 @@ fun scheduleRearm(context: Context, attempt: Int = 0) {
     context.getSystemService(JobScheduler::class.java).schedule(job.build())
 }
 
-/** Turns wireless debugging on after a restart, and checks that it stayed on. */
+fun isWirelessDebuggingOn(context: Context): Boolean =
+    Settings.Global.getInt(context.contentResolver, WIRELESS_DEBUGGING, 0) == 1
+
+fun isRearmScheduled(context: Context): Boolean =
+    context.getSystemService(JobScheduler::class.java).getPendingJob(JOB_ID) != null
+
+/** Turns wireless debugging on after a restart or a Wi-Fi change, and checks that it stayed on. */
 class Rearm : JobService() {
     private val handler = Handler(Looper.getMainLooper())
 
@@ -62,7 +68,7 @@ class Rearm : JobService() {
         Settings.Global.putInt(contentResolver, WIRELESS_DEBUGGING, value)
     }
 
-    private fun isOn() = Settings.Global.getInt(contentResolver, WIRELESS_DEBUGGING, 0) == 1
+    private fun isOn() = isWirelessDebuggingOn(this)
 
     private fun after(ms: Long, block: () -> Unit) {
         handler.postDelayed(block, ms)
