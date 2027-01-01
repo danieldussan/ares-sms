@@ -53,14 +53,17 @@ Solo hace falta para enviar los códigos; requiere una suscripción activa de
 ## Wi-Fi para Ares Connect
 
 Android apaga la depuración inalámbrica al reiniciar y cuando se pierde o cambia el Wi-Fi. La app
-puede volver a activarla cuando el teléfono tenga una red Wi-Fi sin límite de datos, sin dejar nada
-ejecutándose. Requiere el permiso
-`WRITE_SECURE_SETTINGS`, que solo se concede desde un computador por `adb`: lo hace Ares Connect, no
-hay interruptor en la app. Sin el permiso, no hace nada. Si Android la vuelve a apagar, reintenta
-hasta cinco veces después de reiniciar; tras un cambio de Wi-Fi lo intenta una vez por conexión.
+puede volver a activarla cuando el teléfono tenga una red Wi-Fi sin límite de datos, sin dejar ningún
+proceso abierto. Requiere el permiso `WRITE_SECURE_SETTINGS`, que solo se concede desde un computador
+por `adb`: lo hace Ares Connect, no hay interruptor en la app. Sin el permiso, no hace nada.
 
-Si apagas la depuración inalámbrica a mano en los ajustes de Android, la app la vuelve a activar una
-vez. Para detenerlo, usa el interruptor en Ares Connect.
+Si Android la vuelve a apagar, reintenta hasta cinco veces después de reiniciar; tras un cambio de
+Wi-Fi lo intenta una vez por conexión. Si el teléfono pasó por un Wi-Fi donde la depuración no está
+permitida, al llegar a otro la activa en un par de minutos; mientras está apagada, la app revisa el
+Wi-Fi cada uno o dos minutos.
+
+Si apagas la depuración inalámbrica a mano en los ajustes de Android, la app puede volver a activarla,
+como mucho una vez por conexión Wi-Fi. Para detenerlo, usa el interruptor en Ares Connect.
 
 ## Privacidad
 

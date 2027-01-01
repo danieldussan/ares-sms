@@ -2,6 +2,7 @@ package app.aresbot.sms
 
 import app.aresbot.sms.wifi.MAX_RETRIES
 import app.aresbot.sms.wifi.nextAttempt
+import app.aresbot.sms.wifi.rechecks
 import app.aresbot.sms.wifi.schedulesOnBroadcast
 import app.aresbot.sms.wifi.triesConnection
 import app.aresbot.sms.wifi.watchesOnBroadcast
@@ -75,5 +76,13 @@ class WifiRulesTest {
     @Test
     fun `a job already scheduled is not replaced`() {
         assertFalse(tries(rearmScheduled = true))
+    }
+
+    // Arriving at an allowed Wi-Fi with it already off changes no setting, so nothing else would run.
+    @Test
+    fun `while it is off the Wi-Fi is looked at again`() {
+        assertTrue(rechecks(granted = true, isOn = false))
+        assertFalse(rechecks(granted = true, isOn = true))
+        assertFalse(rechecks(granted = false, isOn = false))
     }
 }

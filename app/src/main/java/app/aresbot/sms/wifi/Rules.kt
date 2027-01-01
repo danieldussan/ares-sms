@@ -17,6 +17,9 @@ fun watchesOnBroadcast(action: String?, granted: Boolean): Boolean =
 fun triesConnection(granted: Boolean, isOn: Boolean, wifi: Long?, tried: Long?, rearmScheduled: Boolean): Boolean =
     granted && !isOn && !rearmScheduled && wifi != null && wifi != tried
 
+/** Whether to look at the Wi-Fi again later. With it on, its turning off is what wakes the app. */
+fun rechecks(granted: Boolean, isOn: Boolean): Boolean = granted && !isOn
+
 /** Any other broadcast only takes the app out of Android's "stopped" state. */
 fun schedulesOnBroadcast(action: String?, granted: Boolean): Boolean = granted && action == BOOT
 

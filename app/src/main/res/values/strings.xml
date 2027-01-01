@@ -96,7 +96,7 @@
     <string name="battery_allow">Quitar la restricción</string>
 
     <string name="wifi_title">Wi-Fi para Ares Connect</string>
-    <string name="wifi_ready">El computador ya lo configuró. Después de reiniciar o de cambiar de Wi-Fi, el teléfono vuelve a activar la depuración inalámbrica. Si la apagas a mano en los ajustes de Android, se vuelve a activar una vez; para detenerlo, usa el interruptor en Ares Connect.</string>
+    <string name="wifi_ready">El computador ya lo configuró. Después de reiniciar o de cambiar de Wi-Fi, el teléfono vuelve a activar la depuración inalámbrica. Si la apagas a mano en los ajustes de Android, puede volver a activarse, como mucho una vez por conexión Wi-Fi; para detenerlo, usa el interruptor en Ares Connect.</string>
     <string name="wifi_not_ready">El computador todavía no lo ha configurado.</string>
     <string name="wifi_how">Se activa desde Ares Connect, en el computador.</string>
 

@@ -46,6 +46,7 @@ class Rearm : JobService() {
 
     override fun onStartJob(params: JobParameters): Boolean {
         if (!canRearm(this)) return false
+        markTriedConnection(this)
         set(1)
         // Turned on as the network comes up, Android can leave it on without announcing it over
         // mDNS, and no computer finds the phone. Off and on again once settled announces it.

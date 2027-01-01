@@ -54,12 +54,17 @@ Only needed to send the codes; it requires an active [Ares](https://aresbot.app)
 ## Wi-Fi for Ares Connect
 
 Android turns wireless debugging off on restart and when Wi-Fi is lost or changes. The app can turn
-it back on once the phone is on an unmetered Wi-Fi network, with nothing left running. It needs the `WRITE_SECURE_SETTINGS` permission,
-which only a computer can grant over `adb`: Ares Connect does that, there is no switch in the app.
-Without the permission it does nothing. If Android turns it off again, it retries up to five times after a restart; after a Wi-Fi change it tries once per connection.
+it back on once the phone is on an unmetered Wi-Fi network, with no process kept open. It needs the
+`WRITE_SECURE_SETTINGS` permission, which only a computer can grant over `adb`: Ares Connect does
+that, there is no switch in the app. Without the permission it does nothing.
 
-If you turn wireless debugging off by hand in Android's settings, the app turns it back on once. To
-stop that, use the switch in Ares Connect.
+If Android turns it off again, it retries up to five times after a restart; after a Wi-Fi change it
+tries once per connection. If the phone passed through a Wi-Fi where debugging is not allowed, it
+turns on within a couple of minutes of reaching another one; while it is off, the app looks at the
+Wi-Fi every minute or two.
+
+If you turn wireless debugging off by hand in Android's settings, the app may turn it back on, at most
+once per Wi-Fi connection. To stop that, use the switch in Ares Connect.
 
 ## Privacy
 
