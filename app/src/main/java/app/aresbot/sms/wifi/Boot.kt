@@ -6,6 +6,12 @@ import android.content.Intent
 
 class Boot : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        if (schedulesOnBroadcast(intent.action, canRearm(context))) scheduleRearm(context)
+        val granted = canRearm(context)
+        if (schedulesOnBroadcast(intent.action, granted)) {
+            // Network handles start over with the system, so a saved one could match a new connection.
+            forgetTriedConnection(context)
+            scheduleRearm(context)
+        }
+        if (watchesOnBroadcast(intent.action, granted)) watchWirelessDebugging(context)
     }
 }
